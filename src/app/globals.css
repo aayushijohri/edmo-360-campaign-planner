@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Crisp cool canvas & deep navy ink */
+    --background: 214 44% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    /* Electric blue primary */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    /* Cool slate-ice secondary */
+    --secondary: 212 45% 95%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 212 45% 95%;
+    --muted-foreground: 215 16% 42%;
+    /* Vivid teal soft accent */
+    --accent: 171 77% 95%;
+    --accent-foreground: 175 84% 26%;
+    /* Crisp coral destructive */
+    --destructive: 347 77% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 173 80% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 262 83% 58%;
+    --warning-foreground: 0 0% 100%;
+    --border: 214 34% 90%;
+    --input: 214 32% 86%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-ivory text-navy-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+
+  /* Contemporary modern-tech display hierarchy */
+  h1.font-serif,
+  h2.font-serif,
+  h3.font-serif,
+  .font-serif {
+    letter-spacing: -0.025em;
+  }
+
+  h1.font-serif,
+  h2.font-serif {
+    font-weight: 600;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  @apply text-[10px] font-semibold uppercase tracking-[0.14em];
+}
+
+/* Subtle cool scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
