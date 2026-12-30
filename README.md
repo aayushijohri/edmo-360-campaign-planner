@@ -253,4 +253,4 @@ The Vitest suite covers **51 automated tests** across 5 test files (`tests/recom
 
 ## AI Coding Tools Disclosure
 
-This project was developed with assistance from **Antigravity** (AI coding assistant) for scaffolding, modular code authoring, test authoring, and documentation drafting. Every architectural decision, security boundary, validation rule, and test case has been structured to be clean, readable, and fully explainable during technical review.
+AI-assisted development tools were used selectively for implementation support, debugging, and refining specific components. Their outputs were reviewed, integrated, and validated throughout development.
