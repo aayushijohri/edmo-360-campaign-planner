@@ -17,16 +17,49 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [demoLoadingRole, setDemoLoadingRole] = useState<
+    "marketing_user" | "admissions_advisor" | null
+  >(null);
 
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
+
+  async function handleDemoLogin(role: "marketing_user" | "admissions_advisor") {
+    setServerError(null);
+    setDemoLoadingRole(role);
+    try {
+      const res = await fetch("/api/auth/demo-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const msg = data?.error?.message ?? "Unable to sign in to demo account.";
+        setServerError(msg);
+        toast.error(msg);
+        return;
+      }
+
+      toast.success(`Welcome back, ${data.user.name}`);
+      if (data.user.role === "admissions_advisor") {
+        router.push("/unauthorized");
+      } else {
+        router.push("/dashboard");
+      }
+      router.refresh();
+    } catch {
+      setServerError("Network error while signing in. Please try again.");
+    } finally {
+      setDemoLoadingRole(null);
+    }
+  }
 
   async function onSubmit(values: LoginFormValues) {
     setServerError(null);
@@ -171,26 +204,42 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <div className="pt-4 border-t border-ivory-border space-y-2">
+            <div className="pt-4 border-t border-ivory-border space-y-2.5">
               <p className="text-[11px] font-medium text-muted-foreground">
-                Demo role email shortcuts
+                One-click demo access (Connected University)
               </p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <Button
                   type="button"
                   variant="secondary"
                   size="sm"
-                  onClick={() => setValue("email", "marketing@connected.example.edu")}
+                  disabled={isSubmitting || demoLoadingRole !== null}
+                  onClick={() => handleDemoLogin("marketing_user")}
                 >
-                  Marketing Lead
+                  {demoLoadingRole === "marketing_user" ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      Signing in...
+                    </>
+                  ) : (
+                    "Continue as Marketing"
+                  )}
                 </Button>
                 <Button
                   type="button"
                   variant="secondary"
                   size="sm"
-                  onClick={() => setValue("email", "advisor@connected.example.edu")}
+                  disabled={isSubmitting || demoLoadingRole !== null}
+                  onClick={() => handleDemoLogin("admissions_advisor")}
                 >
-                  Admissions Advisor
+                  {demoLoadingRole === "admissions_advisor" ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      Signing in...
+                    </>
+                  ) : (
+                    "Continue as Admissions Advisor"
+                  )}
                 </Button>
               </div>
             </div>
