@@ -8,7 +8,7 @@ Marketing users turn an event brief into 4–6 tailored campaign recommendations
 
 ## Mandatory Modules Implemented
 
-1. **Event Brief** — Validated form with required fields (institution, event type, program, title, date, time, audience, registration goal, paid budget), one-click sample data loader, edit/reopen support, and Supabase persistence.
+1. **Event Brief** — Validated form with required fields (institution, event type, explicit **event modality**: `online` / `in_person` / `hybrid`, program, title, date, time, audience, registration goal, paid budget), one-click sample data loader, edit/reopen support, and Supabase persistence.
 2. **Campaign Recommendations** — Tailors 4–6 channels (`Meta Ads`, `Google Search`, `LinkedIn Ads`, `Retargeting`, `Email Marketing`, `Organic Marketing`) from the saved brief with editable budgets, live estimated registrations (`budget / CPR`), zero divide-by-zero protection for organic, Recharts visualizations, budget overrun detection, and explicit **Approve Campaign Plan** gate.
 3. **Marketing Draft Generation** — Generates distinct channel-specific ad copy, a responsive landing page preview, and a functional registration form configuration with an **unchecked, required email-consent checkbox**. Every asset supports **Edit**, **Regenerate**, and **Approve**.
 4. **Validation & Approval Checks (Server-Side)** — Blocks approval when:
@@ -67,6 +67,8 @@ flowchart TB
 SQL migration files:
 - [`supabase/migrations/0001_initial_schema.sql`](supabase/migrations/0001_initial_schema.sql) (core schema, constraints, indexes, hardened RLS, append-only audit logs)
 - [`supabase/migrations/0002_atomic_operations.sql`](supabase/migrations/0002_atomic_operations.sql) (additive `SECURITY INVOKER` transactional RPCs for campaign replacement, asset replacement, and atomic launch)
+- [`supabase/migrations/0003_update_generated_by_groq.sql`](supabase/migrations/0003_update_generated_by_groq.sql) (updates `assets.generated_by` check constraint to allow `template`, `groq`, and `manual`)
+- [`supabase/migrations/0004_add_event_modality.sql`](supabase/migrations/0004_add_event_modality.sql) (adds explicit `event_modality` column: `online`, `in_person`, or `hybrid`)
 
 ```mermaid
 erDiagram
@@ -89,6 +91,7 @@ erDiagram
     uuid user_id FK
     text institution_name
     text event_type
+    text event_modality "online | in_person | hybrid"
     text program
     text title
     date event_date
@@ -208,7 +211,7 @@ See [`.env.example`](.env.example):
 npm test
 ```
 
-The Vitest suite covers **45 automated tests** across 5 test files (`tests/recommendation-engine.test.ts`, `tests/validation.test.ts`, `tests/workflow-and-auth.test.ts`, `tests/generation-and-audit.test.ts`, `tests/reliability-and-groq.test.ts`):
+The Vitest suite covers **51 automated tests** across 5 test files (`tests/recommendation-engine.test.ts`, `tests/validation.test.ts`, `tests/workflow-and-auth.test.ts`, `tests/generation-and-audit.test.ts`, `tests/reliability-and-groq.test.ts`):
 - Deterministic 5-factor recommendation scoring (Online MBA, Undergraduate Open House, low budget, zero budget, urgent vs. extended lead times)
 - Exact score-weighted paid budget allocation (zero hardcoded `$4,000` trigger, never exceeds budget, organic excluded from paid spend)
 - Forecast range bands (`±15%`) and goal-gap diagnostics
