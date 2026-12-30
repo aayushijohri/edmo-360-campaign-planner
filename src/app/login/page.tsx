@@ -62,11 +62,40 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center space-y-3">
           <div className="flex items-center gap-2.5">
-            <span className="h-9 w-9 rounded-lg bg-navy flex items-center justify-center">
-              <span className="h-4.5 w-4.5 rounded border-[2.5px] border-gold" />
-            </span>
-            <span className="font-bold tracking-[0.04em] text-xl text-navy">EDMO</span>
-            <span className="rounded bg-navy text-slate-100 px-1.5 py-0.5 text-[10px] font-semibold">
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="shrink-0"
+            >
+              <rect width="32" height="32" rx="8" fill="#0B1526" />
+              <circle
+                cx="16"
+                cy="16"
+                r="9.5"
+                stroke="#2563EB"
+                strokeWidth="2.5"
+                strokeDasharray="46 14"
+                strokeLinecap="round"
+                transform="rotate(-35 16 16)"
+              />
+              <path
+                d="M16 9.5L22.5 13L16 16.5L9.5 13L16 9.5Z"
+                fill="#FFFFFF"
+              />
+              <path
+                d="M12.25 14.9V18.35C12.25 19.35 13.95 20.5 16 20.5C18.05 20.5 19.75 19.35 19.75 18.35V14.9"
+                stroke="#14B8A6"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className="font-bold tracking-[0.03em] text-xl text-navy">EDMO</span>
+            <span className="rounded bg-burgundy/10 border border-burgundy/30 text-burgundy px-1.5 py-0.5 text-[10px] font-semibold">
               360
             </span>
           </div>

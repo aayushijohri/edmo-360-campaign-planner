@@ -298,7 +298,11 @@ export default function DashboardPage() {
           <CardContent className="p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-serif text-2xl text-navy">Campaigns</h3>
-              <Badge variant="burgundy">{briefs.length} campaigns</Badge>
+              <Badge variant="burgundy">
+                {metrics.totalBriefs > briefs.length
+                  ? `${briefs.length} of ${metrics.totalBriefs} campaigns`
+                  : `${metrics.totalBriefs} campaigns`}
+              </Badge>
             </div>
 
             {briefs.length === 0 ? (
